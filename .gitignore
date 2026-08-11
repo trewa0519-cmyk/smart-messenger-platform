@@ -1,0 +1,44 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# ===== Переменные окружения (секреты!) =====
+.env
+.env.local
+.env.production
+
+# ===== Node / Frontend =====
+node_modules/
+dist/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== ML =====
+ml-backend/data/*
+!ml-backend/data/.gitkeep
+ml-backend/models/*
+!ml-backend/models/.gitkeep
+*.pth
+*.pt
+*.onnx
+
+# ===== IDE / OS =====
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ===== Docker =====
+.docker/

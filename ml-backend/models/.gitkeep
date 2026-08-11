@@ -1,0 +1,3 @@
+# Сюда сохраняются чекпоинты модели (textcnn.pt, vocab.json).
+# Они в .gitignore — веса генерируются командой:
+#   docker compose exec ml-backend python -m src.train

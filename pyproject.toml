@@ -1,0 +1,17 @@
+# Общая конфигурация линтера и тестов для всех Python-сервисов
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["ml-backend/data", "ml-backend/models", "**/alembic", ".tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
+ignore = ["E501"]  # Длинные строки не считаем ошибкой
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*.py" = ["S101"]  # assert разрешён в тестах
+
+[tool.pytest.ini_options]
+testpaths = ["gateway-api/tests", "auth-service/tests", "messaging-service/tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
