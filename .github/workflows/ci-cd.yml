@@ -30,7 +30,7 @@ jobs:
       - name: Install test dependencies
         run: |
           pip install pytest pytest-asyncio pydantic pydantic-settings \
-            PyJWT phonenumbers httpx fakeredis redis Pillow
+            PyJWT phonenumbers httpx fakeredis redis Pillow fastapi
 
       - name: Run tests
         run: pytest

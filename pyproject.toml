@@ -15,3 +15,5 @@ ignore = ["E501"]  # Длинные строки не считаем ошибк�
 testpaths = ["gateway-api/tests", "auth-service/tests", "messaging-service/tests"]
 addopts = "-q"
 filterwarnings = ["ignore::DeprecationWarning"]
+# Каждый сервис добавляется в sys.path, чтобы работали импорты вида `from app...`
+pythonpath = ["gateway-api", "auth-service", "messaging-service"]
