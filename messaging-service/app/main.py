@@ -15,6 +15,7 @@ from collections import defaultdict
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 import jwt
 from fastapi import (
@@ -28,7 +29,6 @@ from fastapi import (
 )
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from uuid import uuid4
 
 from . import crud
 from .config import settings
@@ -194,7 +194,7 @@ async def send_text_message(chat_id: int, req: MessageCreate, request: Request) 
 
 @app.post("/api/chats/{chat_id}/files")
 async def upload_image(
-    chat_id: int, request: Request, file: UploadFile = File(...)
+    chat_id: int, request: Request, file: UploadFile = File(...)  # noqa: B008
 ) -> dict:
     user_id = _current_user(request)
     await _ensure_member(chat_id, user_id)

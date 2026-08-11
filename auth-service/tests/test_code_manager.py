@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-import time
-
 import fakeredis.aioredis
 import pytest
-
 from app.services.code_manager import VerificationCodeManager
 
 

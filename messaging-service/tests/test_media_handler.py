@@ -6,10 +6,9 @@ import io
 
 import fakeredis.aioredis
 import pytest
-from PIL import Image
-
 from app.core.media_handler import process_upload
 from app.core.typing_status import TypingManager
+from PIL import Image
 
 
 def _png_bytes(size: tuple[int, int]) -> bytes:

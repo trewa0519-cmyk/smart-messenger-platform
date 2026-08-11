@@ -9,7 +9,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 import phonenumbers
@@ -95,7 +95,7 @@ async def verify_code(req: VerifyRequest) -> TokenResponse:
     token = jwt.encode(
         {
             "sub": str(user_id),
-            "exp": datetime.now(timezone.utc)
+            "exp": datetime.now(UTC)
             + timedelta(minutes=settings.access_token_expire_minutes),
         },
         settings.jwt_secret,

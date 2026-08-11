@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
-from fastapi import HTTPException
-
 from app.dependencies import get_current_user
+from fastapi import HTTPException
 
 
 class _FakeCredentials:
@@ -21,7 +20,7 @@ class _FakeCredentials:
 def _make_token(sub: str, secret: str, expires: bool = True) -> str:
     payload: dict = {"sub": sub}
     if expires:
-        payload["exp"] = datetime.now(timezone.utc) + timedelta(hours=1)
+        payload["exp"] = datetime.now(UTC) + timedelta(hours=1)
     return jwt.encode(payload, secret, algorithm="HS256")
 
 
@@ -39,7 +38,7 @@ def test_valid_token_returns_user_id(monkeypatch) -> None:
 
 def test_expired_token_raises_401(monkeypatch) -> None:
     monkeypatch.setenv("JWT_SECRET", "test-secret")
-    payload = {"sub": "1", "exp": datetime.now(timezone.utc) - timedelta(hours=1)}
+    payload = {"sub": "1", "exp": datetime.now(UTC) - timedelta(hours=1)}
     token = jwt.encode(payload, "test-secret", algorithm="HS256")
     with pytest.raises(HTTPException) as exc_info:
         get_current_user(_FakeCredentials(token))

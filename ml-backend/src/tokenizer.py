@@ -4,10 +4,8 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
-
-from . import config
 
 _TOKEN_RE = re.compile(r"[а-яёa-z0-9]+")
 

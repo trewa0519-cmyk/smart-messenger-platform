@@ -11,7 +11,6 @@ import json
 import logging
 from typing import Any
 
-from ..config import settings
 from ..services.redis_store import get_redis_pool
 
 logger = logging.getLogger("messaging.bus")

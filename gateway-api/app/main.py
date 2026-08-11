@@ -13,7 +13,6 @@ import logging
 
 import httpx
 from fastapi import Depends, FastAPI, Request, Response
-from fastapi.responses import PlainTextResponse
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic_settings import BaseSettings, SettingsConfigDict
 

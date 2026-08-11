@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 from typing import Any
 
 from sqlalchemy import func, select
@@ -10,7 +9,6 @@ from sqlalchemy.exc import IntegrityError
 
 from .db import SessionLocal
 from .models import Chat, ChatMember, ChatReadState, Message
-
 
 # ---------- сериализация ----------
 
