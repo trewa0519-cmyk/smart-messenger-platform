@@ -42,6 +42,7 @@ from .services.redis_store import close_redis, get_redis_pool
 logger = logging.getLogger("messaging")
 
 MEDIA_DIR = Path(__file__).resolve().parents[1] / "media"
+MEDIA_DIR.mkdir(exist_ok=True)
 
 
 # ==================== WebSocket-менеджер ====================

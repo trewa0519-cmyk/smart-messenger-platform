@@ -59,8 +59,10 @@ async def metrics() -> Response:
     return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
 
-async def _proxy(target_base: str, path: str, request: Request) -> Response:
-    """Проксирует запрос в бэкенд-сервис, прокидывая request-id и токен."""
+async def _proxy(
+    target_base: str, path: str, request: Request, user_id: int | None = None
+) -> Response:
+    """Проксирует запрос в бэкенд-сервис, прокидывая request-id, токен и user_id."""
     url = f"{target_base.rstrip('/')}/{path}"
     headers = {
         "X-Request-Id": request.state.request_id,
@@ -69,6 +71,8 @@ async def _proxy(target_base: str, path: str, request: Request) -> Response:
     auth = request.headers.get("authorization")
     if auth:
         headers["Authorization"] = auth
+    if user_id is not None:
+        headers["X-User-Id"] = str(user_id)
 
     body = await request.body()
     try:
@@ -103,4 +107,6 @@ async def auth_proxy(path: str, request: Request) -> Response:
 async def api_proxy(
     path: str, request: Request, _user_id: int = Depends(get_current_user)
 ) -> Response:
-    return await _proxy(settings.messaging_service_host, f"api/{path}", request)
+    return await _proxy(
+        settings.messaging_service_host, f"api/{path}", request, user_id=_user_id
+    )
