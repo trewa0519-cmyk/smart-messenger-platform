@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+import uuid
 
 from ..config import settings
 
@@ -25,7 +26,10 @@ class SlidingWindowRateLimiter:
 
         pipe = self.redis.pipeline()
         pipe.zremrangebyscore(zkey, 0, now - self.WINDOW_SECONDS)
-        pipe.zadd(zkey, {f"{now}:{key}": now})
+        # Уникальный member: если два запроса попадут в один тик таймера,
+        # time.time() совпадёт и zadd обновит запись вместо добавления —
+        # лимитер начнёт пропускать лишние запросы.
+        pipe.zadd(zkey, {f"{now}:{uuid.uuid4().hex}": now})
         pipe.zcard(zkey)
         pipe.expire(zkey, self.WINDOW_SECONDS)
         _, _, count, _ = await pipe.execute()

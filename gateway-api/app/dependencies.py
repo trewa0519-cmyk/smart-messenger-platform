@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from typing import Annotated
 
 import jwt
 from fastapi import Depends, HTTPException, status
@@ -12,7 +13,9 @@ _bearer = HTTPBearer(auto_error=False)
 
 
 def get_current_user(
-    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
+    credentials: Annotated[
+        HTTPAuthorizationCredentials | None, Depends(_bearer)
+    ] = None,
 ) -> int:
     """Возвращает user_id из Bearer-токена или бросает 401."""
     if credentials is None:
