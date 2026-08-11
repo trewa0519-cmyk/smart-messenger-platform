@@ -29,7 +29,8 @@ def process_upload(file_bytes: bytes) -> dict:
             target = img.convert("RGB")
 
         out = io.BytesIO()
-        if complexity_score > 50:
+        # Порог ≈ 5 мегапикселей RGB: крупные фото → WEBP, мелкие → PNG
+        if complexity_score > 15:
             target.save(out, format="WEBP", quality=75)
             fmt = "WEBP"
         else:
