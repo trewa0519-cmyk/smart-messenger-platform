@@ -12,8 +12,8 @@ ignore = ["E501"]  # Длинные строки не считаем ошибк�
 "**/tests/*.py" = ["S101"]  # assert разрешён в тестах
 
 [tool.pytest.ini_options]
-testpaths = ["gateway-api/tests", "auth-service/tests", "messaging-service/tests"]
 addopts = "-q"
 filterwarnings = ["ignore::DeprecationWarning"]
-# Каждый сервис добавляется в sys.path, чтобы работали импорты вида `from app...`
-pythonpath = ["gateway-api", "auth-service", "messaging-service"]
+# ВАЖНО: у всех сервисов общий пакет `app`, поэтому тесты запускаются
+# по одному сервису за раз (cd <service> && python -m pytest tests),
+# а не из корня репозитория. См. Makefile и .github/workflows/ci-cd.yml.

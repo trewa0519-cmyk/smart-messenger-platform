@@ -34,8 +34,11 @@ logs: ## Логи всех контейнеров
 ps: ## Статус контейнеров
 	$(COMPOSE) ps
 
-test: ## Юнит-тесты
-	python -m pytest
+test: ## Юнит-тесты (по каждому сервису, т.к. у всех пакет `app`)
+	@for dir in gateway-api auth-service messaging-service; do \
+		echo "=== $$dir ==="; \
+		cd $$dir && python -m pytest tests && cd ..; \
+	done
 
 lint: ## Проверка стиля
 	ruff check .
