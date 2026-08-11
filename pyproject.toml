@@ -13,6 +13,7 @@ ignore = ["E501"]  # Длинные строки не считаем ошибк�
 
 [tool.pytest.ini_options]
 addopts = "-q"
+asyncio_mode = "auto"  # поддержка async-тестов и async-фикстур без маркеров
 filterwarnings = ["ignore::DeprecationWarning"]
 # ВАЖНО: у всех сервисов общий пакет `app`, поэтому тесты запускаются
 # по одному сервису за раз (cd <service> && python -m pytest tests),
