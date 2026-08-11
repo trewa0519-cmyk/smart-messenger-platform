@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Messenger Platform — установка и статус</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #4ade80;
+    --red: #f87171;
+    --yellow: #facc15;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.hero {
+    text-align: center;
+    padding: 48px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 34px; }
+  header.hero p { color: var(--muted); margin: 0; }
+  .badges { margin-top: 16px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    padding: 4px 12px; border-radius: 999px; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card);
+  }
+  h2 { font-size: 22px; margin: 40px 0 16px; }
+  h2::before { content: "▸ "; color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  code, pre {
+    font-family: ui-monospace, Consolas, monospace;
+    background: #0b1220; border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  code { padding: 2px 6px; font-size: 13px; }
+  pre { padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  pre .cm { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .ok { color: var(--green); font-weight: 600; }
+  .wait { color: var(--yellow); font-weight: 600; }
+  .no { color: var(--red); font-weight: 600; }
+  .arch { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .arch-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .node {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 14px; font-size: 13px;
+  }
+  .node b { color: var(--accent); }
+  .arrow { color: var(--muted); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>💬 Smart Messenger Platform</h1>
+    <p>Микро-сервисный мессенджер: SMS-вход, чаты в реальном времени, нейро-модерация</p>
+    <div class="badges">
+      <span class="badge">FastAPI × 3</span>
+      <span class="badge">WebSocket</span>
+      <span class="badge">Redis + Celery</span>
+      <span class="badge">PostgreSQL</span>
+      <span class="badge">PyTorch TextCNN</span>
+      <span class="badge">Vue 3 + Vite</span>
+      <span class="badge">Docker + CI/CD</span>
+    </div>
+  </header>
+
+  <h2>Статус</h2>
+  <table>
+    <tr><th>Этап</th><th>Состояние</th></tr>
+    <tr><td>Код проекта (91 файл) собран и закоммичен</td><td class="ok">✅ Готово</td></tr>
+    <tr><td>Git и GitHub CLI установлены (портативные)</td><td class="ok">✅ Готово</td></tr>
+    <tr><td>Публикация на GitHub (нужен вход в аккаунт)</td><td class="wait">⏳ Ожидает авторизации</td></tr>
+    <tr><td>Запуск на сервере (docker compose up)</td><td class="no">— После публикации</td></tr>
+  </table>
+
+  <h2>Архитектура</h2>
+  <div class="arch">
+    <div class="arch-row">
+      <div class="node"><b>Пользователь</b> → браузер/приложение</div>
+      <span class="arrow">→</span>
+      <div class="node"><b>Nginx</b> :80 reverse proxy</div>
+    </div>
+    <div class="arch-row">
+      <span class="arrow">↘ /auth</span>
+      <div class="node"><b>Gateway API</b> :8000 (JWT, метрики)</div>
+      <span class="arrow">↘ /api</span>
+    </div>
+    <div class="arch-row">
+      <div class="node"><b>Auth Service</b> :8001<br/>SMS-коды · Redis · PostgreSQL</div>
+      <div class="node"><b>Messaging Service</b> :8002<br/>WebSocket · чаты · медиа</div>
+      <div class="node"><b>Messaging Worker</b><br/>Celery → Redis pub/sub</div>
+    </div>
+    <div class="arch-row">
+      <span class="arrow">↘</span>
+      <div class="node"><b>ML Backend</b> :8003<br/>TextCNN — токсичность</div>
+      <div class="node"><b>Frontend</b> :5173<br/>Vue 3 + Vite</div>
+    </div>
+  </div>
+
+  <h2>Установка на сервере (Docker)</h2>
+  <pre>git clone https://github.com/ВАШ_ЛОГИН/smart-messenger-platform.git
+cd smart-messenger-platform
+cp .env.example .env        <span class="cm"># вписать свои ключи</span>
+make up                     <span class="cm"># docker compose -f infra/docker-compose.yml up -d --build</span></pre>
+  <p style="color:var(--muted);font-size:14px">После старта: сайт на <code>http://сервер/</code>, API на <code>http://сервер/api/</code>.</p>
+
+  <h2>CI/CD (GitHub Actions)</h2>
+  <pre><span class="cm"># на каждый push в main:</span>
+1. Lint + тесты (ruff + pytest)          <span class="cm"># защита качества</span>
+2. Сборка Docker-образов в GHCR           <span class="cm"># ghcr.io/.../{auth,messaging,...}:latest</span>
+3. Деплой на сервер по SSH                <span class="cm"># ./scripts/deploy.sh</span></pre>
+
+  <h2>Проверка API (mock-SMS)</h2>
+  <pre><span class="cm"># код подтверждения печатается в логах auth-service</span>
+curl -X POST http://localhost:8000/auth/send-code \
+  -H "Content-Type: application/json" \
+  -d '{"phone": "+79161234567"}'
+
+curl -X POST http://localhost:8000/auth/verify-code \
+  -H "Content-Type: application/json" \
+  -d '{"phone": "+79161234567", "code": "123456"}'   <span class="cm"># → JWT</span></pre>
+
+  <footer>
+    Smart Messenger Platform · MIT License · README в корне репозитория
+  </footer>
+</div>
+</body>
+</html>
